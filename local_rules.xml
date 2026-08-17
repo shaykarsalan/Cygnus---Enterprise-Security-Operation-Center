@@ -1,0 +1,77 @@
+<!-- Local rules -->
+
+<!-- Modify it at your will. -->
+<!-- Copyright (C) 2015, Wazuh Inc. -->
+
+<!-- Example -->
+<group name="local,syslog,sshd, windows,windows_security,ossec,">
+
+  <!--
+  Dec 10 01:02:02 host sshd[1234]: Failed none for root from 1.1.1.1 port 1066 ssh2
+  -->
+  <rule id="100001" level="5">
+    <if_sid>5716</if_sid>
+    <srcip>1.1.1.1</srcip>
+    <description>sshd: authentication failed from IP 1.1.1.1.</description>
+    <group>authentication_failed,pci_dss_10.2.4,pci_dss_10.2.5,</group>
+  </rule>
+
+
+ <rule id="100002" level="12">
+    <if_sid>60122</if_sid>
+    <field name="win.system.eventID">^529$|^4625$</field>
+    <description>CYGNUS-RULES-Logon Failure Observed</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1531</id>
+    </mitre>
+ </rule>
+
+<rule id="100003" level="5">
+<if_sid>554</if_sid>
+    <category>ossec</category>
+    <decoded_as>syscheck_new_entry</decoded_as>
+    <description>CYGNUS-RULES-File added to the system.</description>
+    </rule>
+  
+<rule id="100004" level="7">
+    <if_sid>553</if_sid>
+    <category>ossec</category>
+    <decoded_as>syscheck_deleted</decoded_as>
+    <description>CYGNUS-RULES-File deleted from hospital system.</description>
+    <mitre>
+      <id>T1070.004</id>
+      <id>T1485</id>
+    </mitre>
+    <group>syscheck,syscheck_entry_deleted,syscheck_file</group>
+  </rule>
+
+<rule id="100005" level="7">
+    <if_sid>550</if_sid>
+    <category>ossec</category>
+    <decoded_as>syscheck_integrity_changed</decoded_as>
+    <description>CYGNUS-RULES-File Has Been Modified.</description>
+    <mitre>
+      <id>T1565.001</id>
+    </mitre>
+    <group>syscheck,syscheck_entry_modified,syscheck_file,pci_dss_11.5,gpg13_4.11,gdpr_II_5.1.f,hipaa_164.312.c.1,hipaa_164.312.c.2,nist_800_53_SI.7,tsc_PI1.4,tsc_PI1.5,tsc_CC6.1,tsc_CC6.8,tsc_CC7.2,tsc_CC7.3,</group>
+  </rule>
+
+  <rule id="100006" level="0">
+    <if_sid>532</if_sid>
+    <match>cdrom|/media|usb|/mount|floppy|dvd</match>
+    <description>Ignoring external medias.</description>
+  </rule>
+
+  <rule id="100007" level="8">
+    <if_sid>60227</if_sid>
+    <field name="win.system.eventID">^6416$</field>
+    <description>CYGNUS-RULES-A Removeable Device Has Been Connected.</description>
+    <options>no_full_log</options>
+    <mitre>
+      <id>T1092</id>
+    </mitre>
+  </rule>
+  
+
+  </group>
