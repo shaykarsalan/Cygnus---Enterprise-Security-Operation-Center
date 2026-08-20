@@ -1,25 +1,8 @@
 # Cygnus - Enterprise-Security-Operation-Center
-# 🛡️ Cygnus HealthSOC
 ### Enterprise Security Operation Center For Healthcare
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Wazuh%20SIEM-00D4FF?style=for-the-badge&logo=linux&logoColor=white"/>
-  <img src="https://img.shields.io/badge/OS-Kali%20Linux-557C94?style=for-the-badge&logo=kalilinux&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Agents-Windows%2011-0078D4?style=for-the-badge&logo=windows&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Status-Active-00C853?style=for-the-badge"/>
-  <img src="https://img.shields.io/badge/Version-1.0-FF6B35?style=for-the-badge"/>
-</p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/MITRE%20ATT%26CK-Mapped-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/HIPAA-Compliant-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/PCI%20DSS-Mapped-green?style=flat-square"/>
-  <img src="https://img.shields.io/badge/GDPR-Mapped-purple?style=flat-square"/>
-</p>
-
----
-
-## 📌 What is Cygnus HealthSOC?
+## What is Cygnus HealthSOC?
 
 **Cygnus HealthSOC** is a fully functional, enterprise-grade **Security Information and Event Management (SIEM)** system built specifically for **healthcare environments**. It monitors endpoints 24/7, detects threats in real-time, and generates professional threat intelligence reports — designed to protect sensitive patient data and hospital infrastructure.
 
@@ -27,18 +10,18 @@
 
 ---
 
-## ⚡ Key Features
+## Key Features
 
 | Feature | Description | Status |
 |---|---|---|
-| 🖥️ Real-Time Monitoring | 24/7 endpoint surveillance across all agents | ✅ Active |
-| 📁 File Integrity Monitoring | Instant alerts on file create/modify/delete | ✅ Active |
-| 🔌 USB Device Detection | Catches removable device connections immediately | ✅ Active |
-| 🔐 Login Failure Detection | Brute-force and unauthorized access detection | ✅ Active |
-| 🦠 VirusTotal Integration | Auto malware scanning with 70+ AV engines | ✅ Active |
-| 🔍 Vulnerability Assessment | Auto CVE detection on monitored endpoints | ✅ Active |
-| 📋 Custom Detection Rules | MITRE ATT&CK mapped healthcare-specific rules | ✅ Active |
-| 📊 Threat Hunting Reports | Professional branded PDF reports | ✅ Active |
+|  Real-Time Monitoring | 24/7 endpoint surveillance across all agents |  Active |
+|  File Integrity Monitoring | Instant alerts on file create/modify/delete |  Active |
+|  USB Device Detection | Catches removable device connections immediately |  Active |
+|  Login Failure Detection | Brute-force and unauthorized access detection |  Active |
+|  VirusTotal Integration | Auto malware scanning with 70+ AV engines |  Active |
+|  Vulnerability Assessment | Auto CVE detection on monitored endpoints |  Active |
+|  Custom Detection Rules | MITRE ATT&CK mapped healthcare-specific rules |  Active |
+|  Threat Hunting Reports | Professional branded PDF reports |  Active |
 
 ---
 
@@ -46,35 +29,35 @@
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                  CYGNUS HealthSOC                        │
-│                                                          │
+│                  CYGNUS HealthSOC                       │
+│                                                         │
 │   ┌──────────────────────────────────────┐              │
-│   │         Wazuh Manager (Server)        │              │
-│   │         Kali Linux                    │              │
-│   │         ┌─────────────────────┐       │              │
-│   │         │  Custom Rules       │       │              │
-│   │         │  local_rules.xml    │       │              │
-│   │         └─────────────────────┘       │              │
-│   └──────────┬───────────────┬────────────┘              │
-│              │               │                           │
+│   │         Wazuh Manager (Server)        │             │
+│   │         Kali Linux                    │             │
+│   │         ┌─────────────────────┐       │             │
+│   │         │  Custom Rules       │       │             |
+│   │         │  local_rules.xml    │       │             │
+│   │         └─────────────────────┘       │             │
+│   └──────────┬───────────────┬────────────┘             │
+│              │               │                          │
 │   ┌──────────▼───┐   ┌───────▼──────────┐               │
-│   │ DESKTOP-     │   │   NOMAN-PC       │               │
+│   │ DESKTOP-     │   │   PC2-           │               │ 
 │   │ J47917R      │   │   Windows 11     │               │
 │   │ Windows 11   │   │   Agent 003      │               │
 │   │ Agent 002    │   └──────────────────┘               │
-│   └──────────────┘                                       │
-│                                                          │
-│         ┌────────────────────────────┐                   │
-│         │     Integrations           │                   │
-│         │  🦠 VirusTotal API         │                   │
-│         │  📧 Email Alerts           │                   │
-│         └────────────────────────────┘                   │
+│   └──────────────┘                                      │
+│                                                         │
+│         ┌────────────────────────────┐                  │
+│         │     Integrations           │                  │
+│         │   VirusTotal API           │                  │
+│         │   Email Alerts             │                  │
+│         └────────────────────────────┘                  │
 └─────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🔴 Custom Detection Rules
+##  Custom Detection Rules
 
 All custom rules are written in Wazuh XML format and stored in `local_rules.xml`. These rules are specifically designed for healthcare security scenarios and mapped to the **MITRE ATT&CK** framework.
 
@@ -88,7 +71,7 @@ All custom rules are written in Wazuh XML format and stored in `local_rules.xml`
 
 ---
 
-## 📁 Repository Structure
+##  Repository Structure
 
 ```
 cygnus-healthsoc/
@@ -101,7 +84,7 @@ cygnus-healthsoc/
 
 ---
 
-## 🖥️ Tech Stack
+##  Tech Stack
 
 ```
 Server    →  Kali Linux (Wazuh Manager + Indexer + Dashboard)
@@ -115,7 +98,7 @@ Compliance → HIPAA | PCI DSS | GDPR | NIST 800-53
 
 ---
 
-## 📊 Live Stats (During Monitoring Period)
+##  Live Stats (During Monitoring Period)
 
 ```
 Total Alerts Generated    →  2,317+
@@ -130,7 +113,7 @@ Uptime                    →  24/7
 
 ---
 
-## 🚀 Deployment Guide
+##  Deployment Guide
 
 ### Prerequisites
 - Kali Linux VM (minimum 4GB RAM, 20GB disk)
@@ -174,27 +157,27 @@ sudo systemctl restart wazuh-manager
 
 ---
 
-## 🏥 Why Healthcare?
+##  Why Healthcare?
 
 Healthcare is one of the **most targeted sectors** for cyberattacks:
-- 🏥 Patient data is highly valuable on the dark web
-- 💊 Ransomware attacks on hospitals can cost lives
-- 📋 HIPAA compliance requires security monitoring
-- 🔌 Medical devices are often connected to hospital networks
+-  Patient data is highly valuable on the dark web
+-  Ransomware attacks on hospitals can cost lives
+-  HIPAA compliance requires security monitoring
+-  Medical devices are often connected to hospital networks
 
 Cygnus HealthSOC addresses all these concerns with real-time monitoring, instant alerting, and compliance-mapped detection rules.
 
 ---
 
-## 👨‍💻 Author
+##  Author
 
 **Arsalan**
-📧 arsalan-cygnus@cygnussecurity.com
-🏢 Cygnus Security
+ arsalan-cygnus@cygnussecurity.com
+ Cygnus Security
 
 ---
 
-## 📜 License
+##  License
 
 ```
 © 2026 Cygnus Security. All Rights Reserved.
